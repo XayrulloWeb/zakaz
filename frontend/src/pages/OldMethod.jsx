@@ -19,6 +19,42 @@ const oldMethodCons = [
 
 const resources = [
   {
+    title: "Informatika va axborot texnologiyalari",
+    language: "O'zbek",
+    level: "8-sinf",
+    type: "Maktab darsligi",
+    author: "M. Fayziyeva va boshqalar",
+    publisher: "\"Nashriyot uyi Tasvir\"",
+    year: "2020",
+    source: "ZiyoNET elektron kutubxonasi",
+    viewUrl: "https://library.ziyonet.uz/book/112562",
+    note: "Umumiy o'rta ta'lim maktablarining 8-sinfi uchun tavsiya etilgan real darslik."
+  },
+  {
+    title: "Informatika va axborot texnologiyalari",
+    language: "O'zbek",
+    level: "9-sinf",
+    type: "Maktab darsligi",
+    author: "M. Fayziyeva va boshqalar",
+    publisher: "\"Nashriyot uyi Tasvir\"",
+    year: "2020",
+    source: "SAMDPI elektron kutubxonasi",
+    viewUrl: "https://library.samdpi.uz/ebooks/view?id=21703",
+    note: "Umumiy o'rta ta'lim maktablarining 9-sinfi uchun tavsiya etilgan real darslik."
+  },
+  {
+    title: "Informatika va axborot texnologiyalari",
+    language: "O'zbek",
+    level: "10-sinf",
+    type: "Maktab darsligi",
+    author: "N. Taylaqov va boshqalar",
+    publisher: "\"Extremum-press\"",
+    year: "2017",
+    source: "ZiyoNET elektron kutubxonasi",
+    viewUrl: "https://library.ziyonet.uz/book/86788",
+    note: "O'rta ta'lim muassasalarining 10-sinfi uchun tasdiqlangan real darslik."
+  },
+  {
     title: "Axborot texnologiyalari (o'quv-uslubiy majmua)",
     language: "O'zbek",
     level: "Bakalavr",
@@ -123,6 +159,21 @@ function OldMethod() {
                 <p>
                   <span className="font-semibold text-slate-900">Turi:</span> {item.type}
                 </p>
+                {item.author && (
+                  <p>
+                    <span className="font-semibold text-slate-900">Muallif:</span> {item.author}
+                  </p>
+                )}
+                {item.publisher && (
+                  <p>
+                    <span className="font-semibold text-slate-900">Nashriyot:</span> {item.publisher}
+                  </p>
+                )}
+                {item.year && (
+                  <p>
+                    <span className="font-semibold text-slate-900">Yil:</span> {item.year}
+                  </p>
+                )}
                 <p>
                   <span className="font-semibold text-slate-900">Manba:</span> {item.source}
                 </p>
@@ -138,15 +189,17 @@ function OldMethod() {
                   <ExternalLink className="h-4 w-4" />
                   Sahifani ochish
                 </a>
-                <a
-                  href={item.pdfUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
-                >
-                  <Download className="h-4 w-4" />
-                  PDF kitob
-                </a>
+                {item.pdfUrl && (
+                  <a
+                    href={item.pdfUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                  >
+                    <Download className="h-4 w-4" />
+                    PDF kitob
+                  </a>
+                )}
               </div>
             </article>
           ))}
