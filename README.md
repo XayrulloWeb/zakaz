@@ -1,46 +1,72 @@
-# AI Arch Edu Deployment
+<div align="center">
 
-Frontend: Netlify  
-Backend: Render
+# AI Arch Edu
 
-## 1) Backend on Render
+**Interactive computer architecture learning and AI-assisted study support.**
 
-Repository already includes [render.yaml](/c:/Users/user/Desktop/zakaz/render.yaml).
+`React` · `Vite` · `Express` · `Prisma` · `PostgreSQL` · `Gemini`
 
-Create a new **Web Service** in Render from this repo and confirm:
+</div>
 
-- `Root Directory`: `backend`
-- `Build Command`: `npm install && npx prisma generate`
-- `Start Command`: `npx prisma db push && npm start`
-- `Health Check Path`: `/api/health`
+## Overview
 
-Set environment variables in Render:
+AI Arch Edu is an educational web project about computer architecture. It combines learning materials, account screens, AI chat and image-based explanations aimed at helping students understand hardware concepts.
 
-- `DATABASE_URL` (PostgreSQL connection string)
-- `JWT_SECRET`
-- `GEMINI_API_KEY` (or `GEMINI_API_KEYS`)
-- `GEMINI_MODEL` / `GEMINI_MODELS` (optional)
-- `CLIENT_URLS` = your Netlify frontend URL(s), comma-separated
-  Example: `https://your-site.netlify.app,https://www.your-domain.com`
+## What it contains
 
-## 2) Frontend on Netlify
+- Educational pages that compare traditional and AI-supported learning approaches.
+- Registration, login and profile interfaces.
+- Authenticated text chat and image analysis.
+- Provider-dependent AI responses with explicit fallback response modes.
+- Separate frontend and backend deployment configuration.
 
-Repository already includes [netlify.toml](/c:/Users/user/Desktop/zakaz/netlify.toml).
+AI output is educational assistance; it may be incomplete or inaccurate. Never submit personal student data or sensitive images to external AI providers.
 
-Create a new **Site from Git** in Netlify and verify:
+## Repository map
 
-- `Base directory`: `frontend`
-- `Build command`: `npm run build`
-- `Publish directory`: `dist`
+~~~text
+frontend/
+  src/pages/         Educational and account pages
+  src/components/    Chat and visual components
+  src/services/      API requests
+backend/
+  src/controllers/   Auth, chat and image analysis
+  src/routes/        REST routes
+  src/middleware/    Authentication and upload handling
+  prisma/            User database schema
+render.yaml          Backend hosting configuration
+netlify.toml         Frontend hosting configuration
+~~~
 
-Set environment variable in Netlify:
+## Development setup
 
-- `VITE_API_BASE_URL` = your Render backend URL  
-  Example: `https://ai-arch-backend.onrender.com`
+Use Node.js, npm and a local PostgreSQL database. Configure your own local `DATABASE_URL`, `JWT_SECRET`, and optional `GEMINI_API_KEY` or `GEMINI_API_KEYS`; set allowed frontend origins using `CLIENT_URLS`. Never commit provider credentials.
 
-## 3) Final check
+~~~bash
+cd backend
+npm ci
+cp .env.example .env
+npm run prisma:generate
+npm run prisma:migrate
+npm run dev
+~~~
 
-1. Open frontend URL and register/login.
-2. Open `/chatbot`.
-3. Send text and image requests.
-4. Check backend health: `https://<render-service>/api/health`.
+Run the frontend from the repository root in a second terminal:
+
+~~~bash
+cd frontend
+npm ci
+cp .env.example .env
+# Set VITE_API_BASE_URL to the local backend
+npm run dev
+~~~
+
+## Build and deployment configuration
+
+~~~bash
+# frontend/
+npm run build
+npm run preview
+~~~
+
+[render.yaml](render.yaml) describes the backend service, including its database initialization and `/api/health` endpoint. [netlify.toml](netlify.toml) describes the frontend build and SPA redirects. Review environment settings and automatic deploy behavior with the hosting owner before linking or publishing. Use a test database, and do not run schema changes against production just to verify documentation.
